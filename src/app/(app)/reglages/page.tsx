@@ -6,6 +6,7 @@ import { CUISINES_BY_ID, DIETS, STORES_BY_ID } from '@/domain/data/catalog';
 import { candidates } from '@/domain/planner';
 import type { Profile } from '@/domain/types';
 import { Page, PageHeader, Section, layout } from '@/components/layout/Page';
+import { AccountSettings } from '@/components/account/AccountSettings';
 import { CuisinesFields, DietFields, HouseholdBudgetFields, StoresFields } from '@/components/ProfileForm';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
@@ -114,6 +115,8 @@ export default function SettingsPage() {
           <span className={layout.row}><IconBadge icon="passport" tone="passport" />Passeport, cagnotte et séries</span>
         </ButtonLink>
       </Section>
+
+      <AccountSettings />
 
       <Section title="Mes données" id="donnees">
         <p className={layout.muted}>Tes réglages, ton placard et tes progrès restent sur cet appareil.</p>

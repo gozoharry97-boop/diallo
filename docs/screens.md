@@ -30,12 +30,16 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 **Vocabulaire contrôlé** (un mot par concept, partout)
 | Concept | Terme | À ne pas utiliser |
 |---|---|---|
-| Le plan de 3 à 7 dîners | la semaine | menu, planning |
+| Le plan de repas de la semaine | la semaine | menu, planning |
+| Titre de la liste des repas sur Ma semaine | La semaine | Tes dîners, Mes dîners |
 | Régénérer tout le plan | Recomposer la semaine | Nouveau menu, Régénérer |
-| Remplacer un plat | Changer ce dîner | Swap, Remplacer |
+| Remplacer un repas du plan | Changer ce repas | Changer ce dîner, Swap, Remplacer |
+| Nombre de jours planifiés dans la semaine | Jours par semaine | Dîners par semaine |
 | Ce que l'utilisateur a déjà | le placard | stock, inventaire |
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |
+
+> Mise à jour v3 (brief du 01/12/2026) : depuis que Diallo planifie plusieurs repas (petit-déjeuner, déjeuner, dîner) et non plus seulement le dîner, « dîner » devient « repas » dans le vocabulaire partagé — d'où « Changer ce repas », « Jours par semaine », et « La semaine » comme titre de la liste (ex-« Tes dîners »). Les libellés sont repris dans le code écran par écran, dans leurs lots respectifs (E05, E06, E07).
 
 ---
 
