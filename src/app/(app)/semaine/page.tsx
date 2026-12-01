@@ -9,6 +9,7 @@ import { budgetStreak, passportStamps, piggyBank, type Mood } from '@/domain/gam
 import { swapOptions } from '@/domain/planner';
 import type { ContinentId } from '@/domain/types';
 import { Page, layout } from '@/components/layout/Page';
+import { AccountBar } from '@/components/account/AccountBar';
 import { Mascot } from '@/components/Mascot';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { RadioChips } from '@/components/ui/ChoiceGroup';
@@ -65,6 +66,7 @@ export default function WeekPage() {
 
   return (
     <Page>
+      <AccountBar />
       <header className={week.hello}>
         <Mascot mood={mood} size={56} />
         <div className={week.helloText}>
