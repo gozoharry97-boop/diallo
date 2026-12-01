@@ -12,6 +12,7 @@ import type { Profile, WeekRecord } from './types';
 const profile: Profile = {
   store: 'lidl', extras: ['tang'], people: 1, dinners: 5, budget: 25,
   diet: 'omni', exclusions: [], cuisines: [], maxMinutes: 999,
+  meals: ['diner'], equipment: ['plaque'], showNutrition: false,
 };
 const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 

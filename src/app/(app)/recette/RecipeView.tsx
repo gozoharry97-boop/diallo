@@ -32,10 +32,10 @@ export function RecipeView() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dayParam = params.get('jour');
   const day = dayParam === null ? -1 : Number(dayParam);
-  const recipeId = params.get('id') ?? state.plan[day];
+  const recipeId = params.get('id') ?? state.plans.diner[day];
   const recipe = recipeId ? resolveRecipe(state, recipeId) : undefined;
   const profile = state.profile!;
-  const inWeek = Number.isInteger(day) && state.plan[day] === recipeId;
+  const inWeek = day >= 0 && state.plans.diner[day] === recipeId;
 
   if (!recipe || !view) {
     return (
@@ -46,7 +46,7 @@ export function RecipeView() {
     );
   }
 
-  const cooked = inWeek && Boolean(state.cooked[day]);
+  const cooked = inWeek && Boolean(state.cooked[`diner:${day}`]);
   const newCuisine = !passportStamps(state.history).has(recipe.cuisine);
   const cuisine = CUISINES_BY_ID[recipe.cuisine];
   const perPerson = inWeek ? view.dinnerValues[day] / profile.people : null;
@@ -160,13 +160,13 @@ export function RecipeView() {
             {day > 0 && (
               <Link href={`/recette?jour=${day - 1}`} className={styles.sibling}>
                 <span>‹ {DAYS[day - 1]}</span>
-                {resolveRecipe(state, state.plan[day - 1])?.name}
+                {resolveRecipe(state, state.plans.diner[day - 1])?.name}
               </Link>
             )}
-            {day < state.plan.length - 1 && (
+            {day < state.plans.diner.length - 1 && (
               <Link href={`/recette?jour=${day + 1}`} className={`${styles.sibling} ${styles.siblingNext}`}>
                 <span>{DAYS[day + 1]} ›</span>
-                {resolveRecipe(state, state.plan[day + 1])?.name}
+                {resolveRecipe(state, state.plans.diner[day + 1])?.name}
               </Link>
             )}
           </nav>
@@ -175,7 +175,7 @@ export function RecipeView() {
 
       {inWeek && (
         <div className={styles.cookBar}>
-          <Button variant={cooked ? 'success' : 'primary'} block aria-pressed={cooked} onClick={() => dispatch({ type: 'toggleCooked', day })}>
+          <Button variant={cooked ? 'success' : 'primary'} block aria-pressed={cooked} onClick={() => dispatch({ type: 'toggleCooked', meal: 'diner', day })}>
             {cooked && <Icon name="check" size={20} strokeWidth={2.6} />}
             {cooked ? 'Cuisiné ! Tampon ajouté' : 'Je l’ai cuisiné'}
           </Button>

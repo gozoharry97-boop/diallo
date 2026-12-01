@@ -25,7 +25,7 @@ export default function WeeklyReviewPage() {
   const profile = state.profile!;
 
   const known = passportStamps(state.history);
-  const cookedCuisines = [...new Set(view.week.filter((_, i) => state.cooked[i]).map((r) => r.cuisine))];
+  const cookedCuisines = [...new Set(view.week.filter((_, i) => state.cooked[`diner:${i}`]).map((r) => r.cuisine))];
   const newStamps = cookedCuisines.filter((c) => !known.has(c)) as CuisineId[];
   const challengeDone = Boolean(view.challenge && view.challengeDone === view.challenge.days.length);
   const record: WeekRecord = {
@@ -51,7 +51,7 @@ export default function WeeklyReviewPage() {
     const nextProfile = state.pendingProfile ?? profile;
     const samestores = profileStoreIds(nextProfile).join() === profileStoreIds(profile).join();
     const nextPrices = samestores ? prices : bestPrices(nextProfile, referenceTable(profileStoreIds(nextProfile)));
-    dispatch({ type: 'finishWeek', record, pantry: nextPantry, profile: nextProfile, plan: composeWeek(nextProfile, nextPantry, nextPrices) });
+    dispatch({ type: 'finishWeek', record, pantry: nextPantry, profile: nextProfile, plans: composeWeek(nextProfile, nextPantry, nextPrices) });
     router.push('/semaine');
   };
 

@@ -100,7 +100,7 @@ export default function PantryPage() {
           block
           onClick={() => {
             const snapshot = state;
-            dispatch({ type: 'setPlan', plan: composeWeek(state.profile!, state.pantry, prices) });
+            dispatch({ type: 'setPlan', plans: composeWeek(state.profile!, state.pantry, prices) });
             toast({ message: 'Semaine recomposée avec ton placard.', actionLabel: 'Annuler', onAction: () => dispatch({ type: 'restore', state: snapshot }) });
           }}
         >

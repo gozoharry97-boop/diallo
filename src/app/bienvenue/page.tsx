@@ -7,7 +7,7 @@ import { bestPrices, profileStoreIds, referenceTable } from '@/domain/pricing';
 import type { Profile } from '@/domain/types';
 import { Brand, Loading, Page } from '@/components/layout/Page';
 import { DialloSays } from '@/components/Mascot';
-import { CuisinesFields, DietFields, HouseholdBudgetFields, StoresFields } from '@/components/ProfileForm';
+import { CuisinesFields, DietFields, HouseholdBudgetFields, KitchenFields, StoresFields } from '@/components/ProfileForm';
 import { Button } from '@/components/ui/Button';
 import { DEFAULT_PROFILE, useAppState } from '@/state/store';
 import { composeWeek } from '@/state/useWeek';
@@ -17,10 +17,11 @@ const STEPS = [
   { question: 'Où fais-tu tes courses ?', hint: 'Je prendrai les prix de ces magasins pour ta liste.', Fields: StoresFields },
   { question: 'Qu’est-ce qui te fait envie ?', hint: 'Garde tout ouvert et je te fais voyager chaque soir.', Fields: CuisinesFields },
   { question: 'Comment tu manges ?', hint: 'Je ne te proposerai que des plats compatibles.', Fields: DietFields },
-  { question: 'Dernière question : le budget !', hint: 'Combien êtes-vous, et combien veux-tu dépenser pour les dîners ?', Fields: HouseholdBudgetFields },
+  { question: 'Qu’as-tu dans ta cuisine ?', hint: 'Je ne te proposerai que des recettes que tu peux cuisiner. Rien d’obligatoire.', Fields: KitchenFields },
+  { question: 'Dernière question : le budget !', hint: 'Quels repas, pour combien de personnes, et quel budget pour la semaine ?', Fields: HouseholdBudgetFields },
 ];
 
-/** E02–E05 — Accueil guidé par Diallo, en 4 étapes. */
+/** E02–E06 — Accueil guidé par Diallo, en 5 étapes. */
 export default function OnboardingPage() {
   const { state, hydrated } = useAppState();
   // On attend l'état sauvegardé : un profil existant sert de point de départ.
@@ -41,7 +42,7 @@ function Onboarding({ initial }: { initial: Profile }) {
   const finish = () => {
     // Prix de référence immédiats ; la page Semaine les met à jour avec les prix réels.
     const prices = bestPrices(profile, referenceTable(profileStoreIds(profile)));
-    dispatch({ type: 'start', profile, plan: composeWeek(profile, state.pantry, prices) });
+    dispatch({ type: 'start', profile, plans: composeWeek(profile, state.pantry, prices) });
     router.push('/semaine');
   };
 
