@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { DAYS, STORES_BY_ID } from '@/domain/data/catalog';
+import { DAYS, MEALS_BY_ID, STORES_BY_ID } from '@/domain/data/catalog';
 import { eur } from '@/domain/format';
 import type { Profile } from '@/domain/types';
 import type { WeekView } from '@/state/useWeek';
@@ -16,6 +16,7 @@ export function BudgetCard({ profile, view, livePrices, toBuy }: { profile: Prof
   const storeNames = [...new Set(view.cost.lines.filter((l) => l.packs > 0).map((l) => STORES_BY_ID[l.storeId].name))];
   const stores = (storeNames.length ? storeNames : [STORES_BY_ID[profile.store].name]).join(' + ');
   const ratio = profile.budget > 0 ? view.cost.total / profile.budget : 1;
+  const multiMeal = view.meals.length > 1;
 
   return (
     <section className={styles.budget} aria-label="Total de la semaine">
@@ -31,6 +32,13 @@ export function BudgetCard({ profile, view, livePrices, toBuy }: { profile: Prof
           </span>
         </div>
       </div>
+      {multiMeal && (
+        <p className={styles.subtotals}>
+          {view.meals.map((m) => (
+            <span key={m}><span className={styles.subtotalLabel}>{MEALS_BY_ID[m].short}</span> {eur(view.mealSubtotals[m])}</span>
+          ))}
+        </p>
+      )}
       <div className={styles.budgetBar}>
         <ProgressBar
           ratio={ratio}
@@ -46,12 +54,18 @@ export function BudgetCard({ profile, view, livePrices, toBuy }: { profile: Prof
       </div>
       {open && (
         <dl id="ticket-detail" className={`${styles.detail} mono`}>
-          {view.week.map((recipe, day) => (
-            <div className={styles.line} key={`${recipe.id}-${day}`}>
-              <dt><strong>{DAYS[day].slice(0, 3).toUpperCase()}</strong> {recipe.name}</dt>
-              <dd>{eur(view.dinnerValues[day])}</dd>
-            </div>
-          ))}
+          {view.meals.flatMap((meal) =>
+            view.mealPlans[meal].map((recipe, day) => (
+              <div className={styles.line} key={`${meal}-${recipe.id}-${day}`}>
+                <dt>
+                  <strong>{DAYS[day].slice(0, 3).toUpperCase()}</strong>
+                  {multiMeal ? ` ${MEALS_BY_ID[meal].short.toLowerCase()} · ` : ' '}
+                  {recipe.name}
+                </dt>
+                <dd>{eur(view.mealValues[meal][day])}</dd>
+              </div>
+            )),
+          )}
           {view.openedPacks > 0.05 && (
             <div className={styles.line}><dt>Paquets entamés (restes)</dt><dd>{eur(view.openedPacks)}</dd></div>
           )}

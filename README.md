@@ -33,6 +33,7 @@ Sans aucune clé, l'application fonctionne : elle utilise les prix de référenc
 | Variable | Sert à | Sans elle |
 |---|---|---|
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Prix agrégés, listes partagées synchronisées, vidéos choisies à la main | Prix du fichier `open-prices.generated.json`, partage par lien instantané |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Compte par lien e-mail, sans mot de passe (E14). Clé « anon » publique, côté navigateur | Écran Compte en mode « bientôt disponible », l'app reste utilisable sans compte |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Résumé « cocotte-minute » des vidéos importées | Import indisponible (sauf `IMPORT_DEMO=1`) |
 | `YOUTUBE_API_KEY` | Vidéos YouTube sur les fiches recettes, description des vidéos importées | Seules les vidéos choisies à la main s'affichent |
 | `INSTAGRAM_OEMBED_URL` | Métadonnées des liens Instagram | Valeur par défaut, à vérifier |

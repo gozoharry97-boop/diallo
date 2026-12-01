@@ -2,11 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { CUISINES_BY_ID, DIETS, STORES_BY_ID } from '@/domain/data/catalog';
+import { CUISINES_BY_ID, DIETS, EQUIPMENT_BY_ID, MEALS_BY_ID, STORES_BY_ID, orderMeals } from '@/domain/data/catalog';
 import { candidates } from '@/domain/planner';
 import type { Profile } from '@/domain/types';
 import { Page, PageHeader, Section, layout } from '@/components/layout/Page';
-import { CuisinesFields, DietFields, HouseholdBudgetFields, StoresFields } from '@/components/ProfileForm';
+import { AccountSettings } from '@/components/account/AccountSettings';
+import { CuisinesFields, DietFields, HouseholdBudgetFields, KitchenFields, MealsFields, StoresFields } from '@/components/ProfileForm';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { IconBadge } from '@/components/ui/IconBadge';
@@ -15,13 +16,20 @@ import { composeWeek, useWeek } from '@/state/useWeek';
 import page from './reglages.module.css';
 import ui from '@/components/ui/ui.module.css';
 
-type Part = 'stores' | 'cuisines' | 'diet' | 'household';
+type Part = 'stores' | 'cuisines' | 'diet' | 'kitchen' | 'meals' | 'household';
+
+/** Variante Réglages du bloc Foyer : les repas ont leur propre ligne « Repas planifiés ». */
+const HouseholdPart = ({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) => (
+  <HouseholdBudgetFields profile={profile} onChange={onChange} withMeals={false} />
+);
 
 const PARTS: { id: Part; title: string; Fields: typeof StoresFields }[] = [
   { id: 'stores', title: 'Magasins', Fields: StoresFields },
   { id: 'cuisines', title: 'Cuisines', Fields: CuisinesFields },
   { id: 'diet', title: 'Alimentation', Fields: DietFields },
-  { id: 'household', title: 'Foyer et budget', Fields: HouseholdBudgetFields },
+  { id: 'kitchen', title: 'Votre cuisine', Fields: KitchenFields },
+  { id: 'meals', title: 'Repas planifiés', Fields: MealsFields },
+  { id: 'household', title: 'Foyer et budget', Fields: HouseholdPart },
 ];
 
 function summary(part: Part, p: Profile): string {
@@ -32,8 +40,14 @@ function summary(part: Part, p: Profile): string {
       return p.cuisines.length ? p.cuisines.map((c) => CUISINES_BY_ID[c].name).join(', ') : 'Ouvert à tout';
     case 'diet':
       return `${DIETS.find((d) => d.id === p.diet)?.name}, ${p.maxMinutes >= 999 ? 'sans limite de temps' : `${p.maxMinutes} min maximum`}${p.exclusions.length ? `, ${p.exclusions.length} exclusion(s)` : ''}`;
+    case 'kitchen':
+      return p.equipment.length === 1 && p.equipment[0] === 'plaque'
+        ? 'Rien de spécial'
+        : p.equipment.map((e) => EQUIPMENT_BY_ID[e]?.name).filter(Boolean).join(', ') || 'Aucun équipement';
+    case 'meals':
+      return orderMeals(p.meals).map((m) => MEALS_BY_ID[m].name).join(', ');
     case 'household':
-      return `${p.people} pers., ${p.dinners} dîners, ${p.budget} €`;
+      return `${p.people} pers., ${p.dinners} jour${p.dinners > 1 ? 's' : ''}, ${p.budget} €`;
   }
 }
 
@@ -51,7 +65,7 @@ export default function SettingsPage() {
   const valid = candidates(draft).length >= 3;
 
   const save = () => {
-    dispatch({ type: 'saveProfile', profile: draft, applyNow, plan: applyNow ? composeWeek(draft, state.pantry, prices) : undefined });
+    dispatch({ type: 'saveProfile', profile: draft, applyNow, plans: applyNow ? composeWeek(draft, state.pantry, prices) : undefined });
     toast({ message: applyNow ? 'Enregistré. Ta semaine a été recomposée.' : 'Enregistré. Tes réglages s’appliqueront à la semaine prochaine.' });
   };
 
@@ -109,11 +123,29 @@ export default function SettingsPage() {
         </section>
       )}
 
+      <Section title="Affichage" id="affichage">
+        <label className={`${layout.card} ${page.toggleRow}`}>
+          <span className="grow">
+            <b>Afficher les apports nutritionnels</b>
+            <br />
+            <span className={layout.muted}>Calories et macros sur les recettes. Désactivé par défaut.</span>
+          </span>
+          <input
+            type="checkbox"
+            className={page.toggle}
+            checked={current.showNutrition}
+            onChange={(e) => dispatch({ type: 'patchProfile', patch: { showNutrition: e.target.checked } })}
+          />
+        </label>
+      </Section>
+
       <Section title="Mes progrès" id="progres">
         <ButtonLink href="/progres" variant="light" block className={layout.between}>
           <span className={layout.row}><IconBadge icon="passport" tone="passport" />Passeport, cagnotte et séries</span>
         </ButtonLink>
       </Section>
+
+      <AccountSettings />
 
       <Section title="Mes données" id="donnees">
         <p className={layout.muted}>Tes réglages, ton placard et tes progrès restent sur cet appareil.</p>
