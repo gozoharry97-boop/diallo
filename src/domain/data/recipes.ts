@@ -939,6 +939,215 @@ export const RECIPES: Recipe[] = [
       "Sers avec un œuf mollet.",
     ],
   },
+
+  // Lot 1 — intégration du 01/12/2026 (Recettes interculturelles, L'ABC des Hauts Plateaux)
+  {
+    id: "sancocho", name: "Sancocho aux trois viandes", cuisine: "lat", minutes: 105, protein: "boeuf",
+    ingredients: {cuisses: 300,echineporc: 115,boeufmij: 115,plantain: 125,manioc: 115,pdt: 150,oignons: 30},
+    steps: [
+      "Mixe oignon, poivron, ail et épices avec un peu d'eau pour la purée de base.",
+      "Mets les trois viandes, le maïs, les plantains et la purée dans un faitout, couvre d'eau, cuis 45 min.",
+      "Ajoute pommes de terre et manioc, cuis 30 min de plus, rectifie l'assaisonnement.",
+    ],
+  },
+  {
+    id: "guatragout", name: "Ragoût aux trois viandes, sauce aux piments rôtis", cuisine: "lat", minutes: 180, protein: "boeuf", spicy: true,
+    ingredients: {poulet: 90,boeufmij: 90,echineporc: 90,tomates: 140,chiliseco: 12,salsaverde: 40,ananas: 0.25},
+    steps: [
+      "La veille, fais mariner les trois viandes en cubes avec l'ananas, les épices et un peu d'alcool de ton choix.",
+      "Rôtis tomates, poivron, piment séché, oignon et ail au four, puis saisis les viandes égouttées.",
+      "Mixe les légumes rôtis avec les piments grillés et la sauce verte, verse sur la viande, mijote 2 h.",
+    ],
+  },
+  {
+    id: "allocopoisson", name: "Poisson frit, alloco et attiéké", cuisine: "ao", minutes: 50, protein: "poisson", spicy: true,
+    ingredients: {poissonentier: 300,plantain: 225,attieke: 125,oignons: 15},
+    steps: [
+      "Vide et entaille les poissons, farine-les légèrement.",
+      "Fris les plantains en dés avec l'oignon jusqu'à ce qu'ils soient dorés.",
+      "Fris les poissons dans la même huile, réchauffe l'attiéké et sers le tout avec du citron et du piment.",
+    ],
+  },
+  {
+    id: "rizcrevettespiments", name: "Riz sauté aux crevettes et aux piments", cuisine: "lat", minutes: 35, protein: "mer", spicy: true,
+    ingredients: {riz: 65,crevettes: 100,oignons: 30,poivrons: 0.5},
+    steps: [
+      "Cuis le riz à l'eau salée.",
+      "Fais revenir ail, oignon et piments, ajoute les crevettes et un peu de bouillon 3-4 min.",
+      "Incorpore le riz, arrose de citron vert, parsème de persil.",
+    ],
+  },
+  {
+    id: "choucroutealsacienne", name: "Choucroute alsacienne", cuisine: "fr", minutes: 135, protein: "porc",
+    ingredients: {choucroute: 250,lardons: 90,echineporc: 90,saucisse: 100,pdt: 125},
+    steps: [
+      "Étale la choucroute rincée dans une cocotte avec le lard et la palette au milieu.",
+      "Ajoute ail, baies de genièvre, laurier et oignon clouté, arrose de vin blanc, cuis 1 h à feu doux.",
+      "Ajoute les pommes de terre, poursuis 50 min, glisse les saucisses 10 min avant de servir.",
+    ],
+  },
+  {
+    id: "arrozpollocolombien", name: "Riz au poulet à la colombienne", cuisine: "lat", minutes: 65, protein: "poulet",
+    ingredients: {poulet: 100,riz: 75,saucisse: 30,poivrons: 0.4,macedoine: 60,oignons: 30},
+    steps: [
+      "Poche le poulet dans du bouillon, puis effiloche-le (garde le bouillon).",
+      "Fais dorer poivrons, oignon, ail et saucisses hachées dans l'huile, ajoute le riz.",
+      "Verse le bouillon, ajoute légumes et poulet, cuis 15 min à découvert puis 10-15 min à couvert.",
+    ],
+  },
+  {
+    id: "poissonfritorigan", name: "Poisson entier frit à l'ail et à l'origan", cuisine: "ant", minutes: 35, protein: "poisson",
+    ingredients: {poissonentier: 400,citrons: 0.5},
+    steps: [
+      "Incise les poissons, frotte-les d'ail écrasé, sel, poivre et origan.",
+      "Roule-les dans la fécule de maïs.",
+      "Fris-les à l'huile chaude jusqu'à ce qu'ils soient dorés, sers avec du citron.",
+    ],
+  },
+  {
+    id: "bulalo", name: "Pot-au-feu philippin au jarret de bœuf", cuisine: "ph", minutes: 135, protein: "boeuf",
+    ingredients: {jarretboeuf: 225,mais: 75,chou: 125,oignons: 30},
+    steps: [
+      "Mets le jarret dans une marmite avec oignon, oignons verts, poivre en grains et sauce de poisson, couvre d'eau.",
+      "Porte à ébullition 15 min en écumant, puis laisse frémir 1 h 30 jusqu'à ce que la viande se détache.",
+      "Ajoute maïs, haricots verts et chou en morceaux, cuis 10 min, sers avec du riz.",
+    ],
+  },
+  {
+    id: "pancit", name: "Nouilles de riz sautées au poulet", cuisine: "ph", minutes: 50, protein: "poulet",
+    ingredients: {poulet: 150,nouillesriz: 125,carottes: 60,chou: 60,soja: 30,saucehuitre: 30},
+    steps: [
+      "Fais dorer les carottes en bâtonnets, réserve.",
+      "Saisis oignon, ail puis poulet en lanières, assaisonne de sauce soja et sauce aux huîtres.",
+      "Cuis les vermicelles dans le bouillon obtenu, puis remets poulet, carottes et chou 2-3 min.",
+    ],
+  },
+  {
+    id: "adobo", name: "Adobo de poulet (ou de porc)", cuisine: "ph", minutes: 65, protein: "poulet",
+    ingredients: {cuisses: 115,soja: 20},
+    steps: [
+      "Dore la viande en cubes dans l'huile.",
+      "Ajoute poivre, laurier, ail et sucre, puis sauce soja, vinaigre et de l'eau.",
+      "Mijote 45 min à couvert, puis fais réduire la sauce à découvert.",
+    ],
+  },
+  {
+    id: "menudo", name: "Ragoût de porc à la tomate et au fromage", cuisine: "ph", minutes: 70, protein: "porc",
+    ingredients: {echineporc: 250,saucisse: 90,pdt: 60,carottes: 60,poivrons: 0.25,fromage: 25,petitspois: 40,tomatesC: 90},
+    steps: [
+      "Saisis dés de pomme de terre et de carotte, réserve ; fais dorer les saucisses en tronçons, réserve.",
+      "Fais revenir oignon et ail, ajoute le porc, puis sauce soja, sauce aux huîtres, sucre et tomate ; mouille et laisse épaissir 20 min.",
+      "Ajoute légumes et petits pois 10 min, remets les saucisses, parsème de fromage et laisse fondre.",
+    ],
+  },
+  {
+    id: "waterzooi", name: "Waterzooi de poulet", cuisine: "be", minutes: 85, protein: "poulet",
+    ingredients: {cuisses: 350,carottes: 100,poireaux: 112,celeribranche: 45,creme: 50,oeufs: 1,pdt: 200},
+    steps: [
+      "Fais suer carottes, poireaux, céleri et oignon émincés dans le beurre, sans coloration.",
+      "Poche le poulet et l'oignon clouté de girofle dans le bouillon 20 min, ajoute les légumes, cuis 30 min ; cuis les pommes de terre à part.",
+      "Désosse le poulet, lie hors du feu avec jaunes d'œufs et crème, sers avec persil et pommes de terre.",
+    ],
+  },
+  {
+    id: "brochettesorange", name: "Brochettes de bœuf et de poulet marinées à l'orange", cuisine: "lat", minutes: 45, protein: "boeuf",
+    ingredients: {boeuflam: 150,poulet: 100,poivrons: 1},
+    steps: [
+      "La veille ou quelques heures avant, fais mariner bœuf et poulet en cubes dans le jus d'orange, l'oignon et du sel.",
+      "Enfile viandes et poivrons en dés sur des piques, badigeonne d'huile.",
+      "Cuis 20-25 min au four ou au barbecue en retournant à mi-cuisson.",
+    ],
+  },
+  {
+    id: "porcmanioc", name: "Porc mariné frit et manioc", cuisine: "lat", minutes: 175, protein: "porc",
+    ingredients: {echineporc: 170,manioc: 300,chou: 65},
+    steps: [
+      "Fais mariner le porc en cubes avec jus d'agrume, oignon, ail et paprika 2 h.",
+      "Cuis le manioc à l'eau salée jusqu'à ce qu'il commence à se fendre, égoutte.",
+      "Fris les cubes de porc dorés, sers avec le manioc et une salade de chou cru.",
+    ],
+  },
+  {
+    id: "rizvalenciana", name: "Riz garni au jambon, chorizo et olives", cuisine: "lat", minutes: 40, protein: "porc",
+    ingredients: {riz: 90,jambon: 56,chorizo: 56,mortadelle: 56,mais: 70,olives: 25,poivrons: 0.5,celeribranche: 20},
+    steps: [
+      "Fais revenir le riz 2 min dans l'huile d'olive, verse le bouillon, cuis 15 min à couvert.",
+      "Fais fondre un peu de matière grasse et cuis oignon, poivron et céleri en dés.",
+      "Ajoute mortadelle, chorizo et jambon, puis maïs et olives, mélange au riz et laisse reposer 5 min.",
+    ],
+  },
+  {
+    id: "gallopinto", name: "Riz aux haricots rouges", cuisine: "lat", minutes: 45, protein: "legumineuse",
+    ingredients: {riz: 65,haricots: 100,oignons: 15},
+    steps: [
+      "Cuis le riz à l'avance et laisse-le refroidir, idéalement la veille.",
+      "Fais dorer l'oignon, ajoute les haricots avec leur jus, cuis à feu moyen jusqu'à ce que le liquide réduise.",
+      "Ajoute le riz, mélange jusqu'à coloration uniforme, sers avec œufs, fromage grillé ou plantain.",
+    ],
+  },
+  {
+    id: "couscoussept", name: "Couscous au poulet et aux sept légumes", cuisine: "ma", minutes: 105, protein: "poulet",
+    ingredients: {semoule: 150,cuisses: 150,poischiches: 62,carottes: 60,butternut: 60,chou: 40,tomates: 60,beurre: 10},
+    steps: [
+      "Fais revenir l'oignon, ajoute le poulet, tomates et épices, mijote 10 min avec un peu d'eau.",
+      "Ajoute les pois chiches, couvre largement d'eau, cuis 15 min, puis carottes, navets et persil 15 min, enfin courge, courgette et chou 15-20 min.",
+      "Humidifie et égraine la semoule, cuis-la à la vapeur du couscoussier ; sers avec le bouillon à part.",
+    ],
+  },
+  {
+    id: "karaage", name: "Poulet frit mariné au soja et au gingembre", cuisine: "jp", minutes: 760, protein: "poulet",
+    ingredients: {cuisses: 225,soja: 25,gingembre: 8,chou: 40},
+    steps: [
+      "La veille, fais mariner le poulet en morceaux dans sauce soja, gingembre, ail et sucre toute la nuit au frais.",
+      "Égoutte le poulet, enrobe-le d'un mélange farine-fécule.",
+      "Fris par petites quantités à 180 °C jusqu'à ce qu'il soit doré ; sers avec riz et chou cru.",
+    ],
+  },
+  {
+    id: "tacosalambre", name: "Tacos aux viandes grillées et fromage fondu", cuisine: "lat", minutes: 110, protein: "boeuf",
+    ingredients: {tortillas: 3,boeuflam: 112,echineporc: 75,lardons: 56,chorizo: 38,poivrons: 1,fromage: 38},
+    steps: [
+      "Fais mariner bœuf et porc tranchés finement 1 h avec bière, citron vert, ail et assaisonnements.",
+      "Fais griller bœuf, porc, bacon et chorizo ensemble, coupe en petits cubes, ajoute les poivrons sautés.",
+      "Pose le fromage sur la garniture chaude, laisse fondre, garnis les tortillas chaudes.",
+    ],
+  },
+  {
+    id: "bouillilegumes", name: "Bouilli de bœuf et de légumes", cuisine: "qc", minutes: 170, protein: "boeuf",
+    ingredients: {boeufmij: 225,chou: 125,carottes: 100,navet: 62,pdt: 200,oignons: 30},
+    steps: [
+      "Fais dorer le bœuf de tous côtés avec l'oignon, couvre d'eau et mijote 1 h.",
+      "Ajoute carottes, navet, pommes de terre et chou en morceaux, complète d'eau.",
+      "Poursuis 1 h à 1 h 30 jusqu'à ce que la viande se défasse à la fourchette.",
+    ],
+  },
+  {
+    id: "rotiporcpatates", name: "Rôti de porc braisé et pommes de terre dorées", cuisine: "qc", minutes: 225, protein: "porc",
+    ingredients: {cotesporc: 225,pdt: 250,oignons: 30},
+    steps: [
+      "Fais bien dorer le rôti avec l'oignon haché dans l'huile et le beurre.",
+      "Couvre juste d'eau, cuis à feu doux au moins 3 h jusqu'à ce que la viande se détache de l'os.",
+      "Cuis les pommes de terre épluchées 30 min dans le jus restant, sers avec des légumes marinés.",
+    ],
+  },
+  {
+    id: "chiard", name: "Fricassée de pommes de terre au lard", cuisine: "qc", minutes: 60, protein: "porc",
+    ingredients: {lardons: 50,pdt: 375,oignons: 30},
+    steps: [
+      "Fais griller les tranches de lard jusqu'à ce qu'elles soient dorées et sèches, réserve.",
+      "Fais dorer l'oignon dans la graisse, ajoute les pommes de terre en cubes et juste assez d'eau.",
+      "Cuis 30 min à feu doux, lie avec un peu de fécule délayée, sers avec les grillades de lard.",
+    ],
+  },
+  {
+    id: "habichuelas", name: "Haricots rouges mijotés à la courge et riz blanc", cuisine: "ant", minutes: 105, protein: "legumineuse",
+    ingredients: {haricots: 200,riz: 75,butternut: 38,poivrons: 0.25,celeribranche: 20,oignons: 30},
+    steps: [
+      "La veille, fais tremper les haricots secs ; le lendemain, cuis-les à l'eau non salée jusqu'à tendreté.",
+      "Fais revenir oignon, poivron, céleri, ail et courge en cubes avec origan et sauce tomate.",
+      "Ajoute les haricots et leur eau de cuisson, écrase une partie, laisse épaissir 20-30 min ; sers avec le riz.",
+    ],
+  },
 ];
 
 export const RECIPES_BY_ID: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
