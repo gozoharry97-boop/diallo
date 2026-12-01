@@ -32,10 +32,10 @@ export interface Ingredient {
 }
 
 export type CuisineId =
-  | 'fr' | 'it' | 'es' | 'med' | 'nord'
+  | 'fr' | 'it' | 'es' | 'med' | 'nord' | 'be'
   | 'ao' | 'ac' | 'ae' | 'ma'
-  | 'cn' | 'jp' | 'kr' | 'se' | 'in'
-  | 'mo' | 'lat' | 'ant' | 'us';
+  | 'cn' | 'jp' | 'kr' | 'se' | 'in' | 'ph'
+  | 'mo' | 'lat' | 'ant' | 'us' | 'qc';
 export type ContinentId = 'europe' | 'afrique' | 'asie' | 'moyen-orient' | 'ameriques';
 export type DietId = 'omni' | 'flexi' | 'pesco' | 'vege' | 'vegan' | 'keto' | 'carni';
 export type ExclusionId = Allergen | 'porc' | 'epice';
