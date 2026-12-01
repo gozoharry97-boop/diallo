@@ -323,6 +323,16 @@
   border-radius: var(--radius-md);
 }
 
+.dinnerThumb {
+  display: block;
+  flex-shrink: 0;
+  width: 72px;
+}
+
+.dinnerThumb :global(figure) {
+  margin: 0;
+}
+
 .cuisine {
   display: inline-flex;
   flex-shrink: 0;
@@ -580,4 +590,192 @@
   .dinners {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Emplacement photo (v3) : fond neutre teinté par cuisine, pictogramme en repli, pas d'IA. */
+.photoFrame {
+  margin: 0;
+}
+
+.photoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photoBox[data-rounded='true'] {
+  border-radius: var(--radius-lg);
+}
+
+.photoCredit {
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+.photoCredit a {
+  color: var(--color-ink-muted);
+}
+
+/* Bandeau « créer un compte », fermable, non bloquant (chantier 5, v3). */
+.accountBanner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--space-3);
+  padding: 2px 2px 2px var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.accountBannerLink {
+  flex: 1;
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.accountBannerClose {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-soft);
+  padding: 0;
+}
+
+/* Hero du jour (chantier 3, v3) */
+.hero {
+  margin-top: var(--space-4);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-ticket);
+}
+
+.heroHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+
+.heroTitle {
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.heroDate {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-dark);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.heroPhoto {
+  margin: 0 12px;
+}
+
+.heroBody {
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.heroMoment {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.heroName {
+  margin-top: 2px;
+  font-size: 1.3125rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: 6px;
+  font-size: var(--text-md);
+  color: var(--color-ink-soft);
+}
+
+.heroMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.heroActions {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.heroCook {
+  flex: 1;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.heroSwap {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 25px;
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Jour passé : grisé, dans la liste « La semaine » */
+.dayPast {
+  opacity: 0.6;
+}
+
+.dayCurrentMarker {
+  border-left: 4px solid var(--color-brand);
+  padding-left: 10px;
+  margin-left: -14px;
+}
+
+.dayTodayBadge {
+  margin-left: 8px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-dark);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  vertical-align: 2px;
 }

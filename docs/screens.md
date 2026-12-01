@@ -32,10 +32,14 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 |---|---|---|
 | Le plan de 3 à 7 dîners | la semaine | menu, planning |
 | Régénérer tout le plan | Recomposer la semaine | Nouveau menu, Régénérer |
-| Remplacer un plat | Changer ce dîner | Swap, Remplacer |
+| Remplacer un plat | Changer ce repas | Changer ce dîner, Swap, Remplacer |
 | Ce que l'utilisateur a déjà | le placard | stock, inventaire |
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |
+| Nombre de repas planifiés par semaine (réglage) | Jours par semaine | Dîners par semaine |
+| Titre de la liste des jours sur Ma semaine | La semaine | Tes dîners |
+
+*Mise à jour v3 (01/12/2026, chantiers 1 et 3) : « Changer ce dîner » devient « Changer ce repas » et « Tes dîners » devient « La semaine » partout dans l'app. « Jours par semaine » est le terme retenu pour le réglage du nombre de repas planifiés (actuellement encore « Dîners par semaine » dans l'accueil et les Réglages, à aligner quand ces écrans passeront en v3).*
 
 ---
 
