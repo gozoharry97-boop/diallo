@@ -76,6 +76,10 @@ export interface Recipe {
   source?: RecipeSource;
   extras?: ExtraItem[];
   uncertainties?: string[];
+  /** Équipement nécessaire au-delà de la plaque (v3). Non renseigné = pas de garde-fou affiché. */
+  equipment?: EquipmentId[];
+  /** Crédit de la photo réelle, quand il y en a une (v3). Absent = état sans photo. */
+  photoCredit?: { author: string; source: string; url?: string };
 }
 
 export interface Store {

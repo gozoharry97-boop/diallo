@@ -7,7 +7,7 @@ import { CUISINES_BY_ID, DAYS } from '@/domain/data/catalog';
 import { eur } from '@/domain/format';
 import { passportStamps } from '@/domain/game';
 import { embedUrl, parseVideoUrl } from '@/domain/import/platform';
-import type { Recipe } from '@/domain/types';
+import type { EquipmentId, Recipe } from '@/domain/types';
 import { BackLink, Page, layout } from '@/components/layout/Page';
 import { Mascot } from '@/components/Mascot';
 import { IngredientsCard, StepsList } from '@/components/recipe/RecipeBody';
@@ -56,6 +56,14 @@ export function RecipeView() {
       ? [{ ...sourceRef, title: recipe.source?.title ?? '', author: recipe.source?.author ?? '', captions: null, embedUrl: embedUrl(sourceRef)!, curated: true }]
       : undefined;
   const people = `${profile.people} ${profile.people > 1 ? 'personnes' : 'personne'}`;
+  // Garde-fou équipement (chantier 2, v3) : seulement si la recette déclare de l'équipement.
+  const missingEquipment = recipe.equipment
+    ? recipe.equipment.filter((e) => !profile.equipment.includes(e))
+    : [];
+  const EQUIPMENT_LABEL: Record<EquipmentId, string> = {
+    plaque: 'une plaque', four: 'un four', microondes: 'un micro-ondes',
+    cocotte: 'une cocotte-minute', blender: 'un blender', airfryer: 'un air fryer',
+  };
 
   const facts: { icon: IconName; tone: string; value: string; label: string }[] = [
     { icon: 'clock', tone: 'passport', value: `${recipe.minutes} min`, label: 'Temps' },
@@ -91,6 +99,20 @@ export function RecipeView() {
       </div>
 
       <div className={styles.sheet}>
+        {recipe.photoCredit && (
+          <p className={layout.small}>
+            Photo : {recipe.photoCredit.url ? <a href={recipe.photoCredit.url}>{recipe.photoCredit.author}</a> : recipe.photoCredit.author} · {recipe.photoCredit.source}
+          </p>
+        )}
+        {missingEquipment.length > 0 && (
+          <p role="note" className={styles.equipmentNote}>
+            <Icon name="alert" size={18} strokeWidth={1.8} />
+            <span>
+              Cette recette demande {EQUIPMENT_LABEL[missingEquipment[0]] ?? missingEquipment[0]}, vérifie que tu en as un.{' '}
+              <Link href="/reglages">Mon équipement</Link>
+            </span>
+          </p>
+        )}
         <ul className={styles.tags} aria-label="Étiquettes">
           <li data-tone="passport">{cuisine.name}</li>
           {recipe.spicy && <li data-tone="danger">Pimenté</li>}

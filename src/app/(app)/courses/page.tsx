@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { STORES_BY_ID } from '@/domain/data/catalog';
 import { eur, plural } from '@/domain/format';
 import { Page, PageHeader, layout } from '@/components/layout/Page';
-import { DialloSays } from '@/components/Mascot';
+import { DialloSays, Mascot } from '@/components/Mascot';
 import { ShoppingItem } from '@/components/courses/ShoppingItem';
 import { encodeSnapshot, groupByStore, lineDetail, sharePayload } from '@/components/courses/shopping-list';
 import styles from '@/components/courses/courses.module.css';
@@ -13,6 +13,7 @@ import { Dialog } from '@/components/ui/Dialog';
 import { Icon } from '@/components/ui/Icon';
 import { IconBadge, ProgressBar } from '@/components/ui/IconBadge';
 import { useToast } from '@/components/ui/Toast';
+import { useDismissable } from '@/components/ui/useDismissable';
 import { useWeek } from '@/state/useWeek';
 import ui from '@/components/ui/ui.module.css';
 
@@ -135,6 +136,8 @@ function ShareDialog({ open, onClose, payload }: { open: boolean; onClose: () =>
   const [link, setLink] = useState<{ url: string; synced: boolean } | null>(null);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [accountHidden, hideAccount] = useDismissable('compte-invite-courses');
+  const toast = useToast();
 
   const create = async () => {
     setBusy(true);
@@ -189,6 +192,23 @@ function ShareDialog({ open, onClose, payload }: { open: boolean; onClose: () =>
               </Button>
             )}
           </div>
+          {!accountHidden && (
+            <div className={`${layout.card} ${styles.accountInvite} mt-3`}>
+              <Mascot size={40} />
+              <p className="grow">
+                Un compte pour retrouver tes courses partout, c&apos;est aussi 10 secondes.{' '}
+                <Button
+                  variant="link"
+                  onClick={() => toast({ message: 'Les comptes arrivent bientôt sur Diallo.' })}
+                >
+                  Créer un compte
+                </Button>
+              </p>
+              <button type="button" aria-label="Plus tard" className={styles.accountInviteClose} onClick={hideAccount}>
+                <Icon name="close" size={16} />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </Dialog>
