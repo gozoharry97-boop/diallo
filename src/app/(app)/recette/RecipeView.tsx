@@ -56,6 +56,14 @@ export function RecipeView() {
       ? [{ ...sourceRef, title: recipe.source?.title ?? '', author: recipe.source?.author ?? '', captions: null, embedUrl: embedUrl(sourceRef)!, curated: true }]
       : undefined;
   const people = `${profile.people} ${profile.people > 1 ? 'personnes' : 'personne'}`;
+  // Garde-fou équipement (chantier 2, v3) : seulement si la recette ET le profil déclarent de l'équipement.
+  const missingEquipment = recipe.equipment && profile.kitchenEquipment
+    ? recipe.equipment.filter((e) => !profile.kitchenEquipment!.includes(e))
+    : [];
+  const EQUIPMENT_LABEL: Record<string, string> = {
+    plaque: 'une plaque', four: 'un four', microOnde: 'un micro-ondes',
+    cocotteMinute: 'une cocotte-minute', blender: 'un blender', airFryer: 'un air fryer',
+  };
 
   const facts: { icon: IconName; tone: string; value: string; label: string }[] = [
     { icon: 'clock', tone: 'passport', value: `${recipe.minutes} min`, label: 'Temps' },
@@ -91,6 +99,20 @@ export function RecipeView() {
       </div>
 
       <div className={styles.sheet}>
+        {recipe.photoCredit && (
+          <p className={layout.small}>
+            Photo : {recipe.photoCredit.url ? <a href={recipe.photoCredit.url}>{recipe.photoCredit.author}</a> : recipe.photoCredit.author} · {recipe.photoCredit.source}
+          </p>
+        )}
+        {missingEquipment.length > 0 && (
+          <p role="note" className={styles.equipmentNote}>
+            <Icon name="alert" size={18} strokeWidth={1.8} />
+            <span>
+              Cette recette demande {EQUIPMENT_LABEL[missingEquipment[0]] ?? missingEquipment[0]}, vérifie que tu en as un.{' '}
+              <Link href="/reglages">Mon équipement</Link>
+            </span>
+          </p>
+        )}
         <ul className={styles.tags} aria-label="Étiquettes">
           <li data-tone="passport">{cuisine.name}</li>
           {recipe.spicy && <li data-tone="danger">Pimenté</li>}

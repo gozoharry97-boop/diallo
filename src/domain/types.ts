@@ -55,6 +55,9 @@ export interface RecipeSource {
   author?: string;
 }
 
+/** Identifiant d'équipement de cuisine (chantier « Votre cuisine », v3). */
+export type EquipmentId = 'plaque' | 'four' | 'microOnde' | 'cocotteMinute' | 'blender' | 'airFryer';
+
 export interface Recipe {
   id: string;
   name: string;
@@ -70,6 +73,10 @@ export interface Recipe {
   source?: RecipeSource;
   extras?: ExtraItem[];
   uncertainties?: string[];
+  /** Équipement nécessaire au-delà de la plaque (v3). Non renseigné = pas de garde-fou affiché. */
+  equipment?: EquipmentId[];
+  /** Crédit de la photo réelle, quand il y en a une (v3). Absent = état sans photo. */
+  photoCredit?: { author: string; source: string; url?: string };
 }
 
 export interface Store {
@@ -101,6 +108,8 @@ export interface Profile {
   /** Vide = ouvert à toutes les cuisines. */
   cuisines: CuisineId[];
   maxMinutes: number;
+  /** Équipement déclaré par l'utilisateur (v3, réglé dans l'accueil ou les Réglages). Non renseigné = pas de garde-fou affiché. */
+  kitchenEquipment?: EquipmentId[];
 }
 
 /** Quantité restante (unité de l'ingrédient) ou `true` = « j'en ai assez ». */

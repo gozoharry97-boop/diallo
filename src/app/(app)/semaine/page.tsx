@@ -15,7 +15,9 @@ import { RadioChips } from '@/components/ui/ChoiceGroup';
 import { Dialog } from '@/components/ui/Dialog';
 import { Icon } from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
+import { useDismissable } from '@/components/ui/useDismissable';
 import { CuisineBadge, DinnerCard } from '@/components/week/DinnerCard';
+import { PhotoFrame } from '@/components/week/PhotoFrame';
 import { ChallengeCard, ProgressTiles } from '@/components/week/Progress';
 import { BudgetCard } from '@/components/week/BudgetCard';
 import { DayStrip } from '@/components/week/DayStrip';
@@ -35,6 +37,7 @@ export default function WeekPage() {
   const toast = useToast();
   const [swapDay, setSwapDay] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
+  const [bannerClosed, closeBanner] = useDismissable('compte-banniere-semaine');
   const profile = state.profile!;
 
   const stamps = useMemo(() => passportStamps(state.history), [state.history]);
@@ -48,6 +51,12 @@ export default function WeekPage() {
   // Jour mis en avant : celui choisi, sinon le premier dîner pas encore cuisiné.
   const firstToCook = view.week.findIndex((_, day) => !state.cooked[day]);
   const selected = picked !== null && picked < view.week.length ? picked : Math.max(0, firstToCook);
+  // Jour du calendrier dans la semaine en cours (v3, chantier 3) : null si la semaine n'est plus la semaine réelle.
+  const todayIndex = staleWeek ? -1 : (new Date().getDay() + 6) % 7;
+  const heroDay = todayIndex >= 0 && todayIndex < view.week.length ? todayIndex : null;
+  const heroRecipe = heroDay !== null ? view.week[heroDay] : null;
+  // Première visite (v3, chantier 5) : aucun historique de semaine et le bandeau n'a pas déjà été fermé.
+  const firstVisit = state.history.length === 0;
 
   const recompose = () => {
     const snapshot = state;
@@ -65,6 +74,17 @@ export default function WeekPage() {
 
   return (
     <Page>
+      {firstVisit && !bannerClosed && (
+        <aside className={week.accountBanner} aria-label="Créer un compte">
+          <span className={week.accountBannerLink}>
+            Garde ta semaine sur tous tes appareils · <b>Créer un compte en 10 s</b>
+          </span>
+          <button type="button" aria-label="Fermer ce message" className={week.accountBannerClose} onClick={closeBanner}>
+            <Icon name="close" size={18} />
+          </button>
+        </aside>
+      )}
+
       <header className={week.hello}>
         <Mascot mood={mood} size={56} />
         <div className={week.helloText}>
@@ -83,6 +103,34 @@ export default function WeekPage() {
         <section className={week.bubble} aria-label="Message de Diallo" aria-live="polite">
           <p>{bubble}</p>
           {(allCooked || staleWeek) && <ButtonLink href="/bilan" variant="dark" className="mt-2">Voir le bilan</ButtonLink>}
+        </section>
+      )}
+
+      {heroRecipe && heroDay !== null && (
+        <section className={week.hero} aria-labelledby="jour-titre">
+          <div className={week.heroHead}>
+            <h2 id="jour-titre" className={week.heroTitle}>Aujourd&apos;hui</h2>
+            <span className={week.heroDate}>{DAYS[heroDay]}</span>
+          </div>
+          <div className={week.heroPhoto}>
+            <PhotoFrame recipe={heroRecipe} aspect="16/9" />
+          </div>
+          <div className={week.heroBody}>
+            <p className={week.heroMoment}>Dîner · {CUISINES_BY_ID[heroRecipe.cuisine].name}</p>
+            <h3 className={week.heroName}>
+              <Link href={`/recette?jour=${heroDay}`}>{heroRecipe.name}</Link>
+            </h3>
+            <p className={week.heroMeta}>
+              <span className={week.heroMetaItem}><Icon name="clock" size={15} />{heroRecipe.minutes} min</span>
+              <span>{eur(view.dinnerValues[heroDay] / profile.people)} la part</span>
+            </p>
+          </div>
+          <div className={week.heroActions}>
+            <Link href={`/recette?jour=${heroDay}`} className={week.heroCook}>Cuisiner maintenant</Link>
+            <button type="button" className={week.heroSwap} aria-label={`Changer ce repas : ${heroRecipe.name}`} onClick={() => setSwapDay(heroDay)}>
+              <Icon name="swap" size={20} />
+            </button>
+          </div>
         </section>
       )}
 
@@ -116,7 +164,7 @@ export default function WeekPage() {
         <div>
           <section aria-labelledby="diners-titre">
             <div className={week.sectionHead}>
-              <h2 id="diners-titre" className={week.sectionTitle}>Tes dîners</h2>
+              <h2 id="diners-titre" className={week.sectionTitle}>La semaine</h2>
               <Button variant="outline" onClick={recompose}>
                 <Icon name="refresh" size={16} />
                 Recomposer
@@ -137,6 +185,8 @@ export default function WeekPage() {
                   cooked={Boolean(state.cooked[day])}
                   newStamp={!stamps.has(recipe.cuisine)}
                   selected={day === selected}
+                  past={todayIndex >= 0 && day < todayIndex}
+                  isToday={day === todayIndex}
                   onToggleCooked={() => dispatch({ type: 'toggleCooked', day })}
                   onSwap={() => setSwapDay(day)}
                 />
@@ -169,7 +219,7 @@ export default function WeekPage() {
 
 const FILTERS: { value: ContinentId | 'all'; label: string }[] = [{ value: 'all', label: 'Tout' }, ...CONTINENTS.map((c) => ({ value: c.id, label: c.name }))];
 
-/** E07 — Changer un dîner : suggestions avec le nouveau total de la semaine. */
+/** E07 — Changer ce repas : suggestions avec le nouveau total de la semaine. */
 function SwapDialog({ day, onClose }: { day: number | null; onClose: () => void }) {
   const { state, dispatch, prices, view } = useWeek();
   const toast = useToast();
@@ -194,7 +244,7 @@ function SwapDialog({ day, onClose }: { day: number | null; onClose: () => void 
   };
 
   return (
-    <Dialog open onClose={close} title="Changer ce dîner" subtitle={`${DAYS[day]}, à la place de ${current?.name ?? ''}`}>
+    <Dialog open onClose={close} title="Changer ce repas" subtitle={`${DAYS[day]}, à la place de ${current?.name ?? ''}`}>
       <RadioChips legend="Filtrer par continent" hideLegend options={FILTERS} value={filter} onChange={setFilter} />
       <h3 className={page.groupTitle}>
         {filter === 'all' && !showAll ? 'Mes 5 suggestions' : `${filtered.length} recettes`}

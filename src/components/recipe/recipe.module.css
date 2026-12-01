@@ -126,6 +126,25 @@
   color: var(--color-ink-soft);
 }
 
+/* Garde-fou équipement manquant (chantier 2, v3) */
+.equipmentNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-ink);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.equipmentNote a {
+  color: inherit;
+  font-weight: 600;
+}
+
 /* Onglets en pilule */
 .segmented {
   display: grid;

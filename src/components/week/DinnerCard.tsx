@@ -3,7 +3,7 @@ import { CUISINES_BY_ID, DAYS } from '@/domain/data/catalog';
 import { eur } from '@/domain/format';
 import type { Recipe } from '@/domain/types';
 import { Icon } from '../ui/Icon';
-import { DishArt } from './DishArt';
+import { PhotoFrame } from './PhotoFrame';
 import styles from './week.module.css';
 
 export function CuisineBadge({ cuisine, size = 46 }: { cuisine: Recipe['cuisine']; size?: number }) {
@@ -22,20 +22,32 @@ interface Props {
   cooked: boolean;
   newStamp: boolean;
   selected: boolean;
+  /** Jour déjà passé dans la semaine en cours (v3) : carte grisée. */
+  past?: boolean;
+  /** Jour courant (v3) : trait coloré et badge « Aujourd'hui ». */
+  isToday?: boolean;
   onToggleCooked: () => void;
   onSwap: () => void;
 }
 
 /** Carte d'un dîner : toute la carte ouvre la recette ; le rond coche « cuisiné » ; le jour choisi montre ses actions. */
-export function DinnerCard({ recipe, day, perPerson, cooked, newStamp, selected, onToggleCooked, onSwap }: Props) {
+export function DinnerCard({ recipe, day, perPerson, cooked, newStamp, selected, past, isToday, onToggleCooked, onSwap }: Props) {
   const cuisine = CUISINES_BY_ID[recipe.cuisine];
   return (
     <li>
-      <article className={`${styles.dinner} ${selected ? styles.dinnerSelected : ''}`} aria-labelledby={`diner-${day}`}>
+      <article
+        className={`${styles.dinner} ${selected ? styles.dinnerSelected : ''} ${past ? styles.dayPast : ''} ${isToday ? styles.dayCurrentMarker : ''}`}
+        aria-labelledby={`diner-${day}`}
+      >
         <div className={styles.dinnerTop}>
-          <DishArt recipe={recipe} />
+          <span className={styles.dinnerThumb}>
+            <PhotoFrame recipe={recipe} aspect="4/3" />
+          </span>
           <div className="grow">
-            <p className={styles.day}>{DAYS[day]} · {cuisine.name}</p>
+            <p className={styles.day}>
+              {DAYS[day]} · {cuisine.name}
+              {isToday && <span className={styles.dayTodayBadge}>Aujourd&apos;hui</span>}
+            </p>
             <h3 id={`diner-${day}`} className={styles.dinnerName}>
               <Link href={`/recette?jour=${day}`} className={styles.stretch}>{recipe.name}</Link>
             </h3>
@@ -62,7 +74,7 @@ export function DinnerCard({ recipe, day, perPerson, cooked, newStamp, selected,
             <button type="button" className={styles.actionMain} aria-pressed={cooked} onClick={onToggleCooked}>
               {cooked ? 'Cuisiné, bravo !' : 'Je l’ai cuisiné'}
             </button>
-            <button type="button" className={styles.actionIcon} aria-label={`Changer le dîner de ${DAYS[day].toLowerCase()}`} onClick={onSwap}>
+            <button type="button" className={styles.actionIcon} aria-label={`Changer ce repas : ${DAYS[day].toLowerCase()}`} onClick={onSwap}>
               <Icon name="swap" />
             </button>
           </div>
