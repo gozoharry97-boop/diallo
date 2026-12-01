@@ -64,6 +64,7 @@ export const CUISINES: readonly Cuisine[] = [
   { id: 'es', name: 'Espagne & Portugal', continent: 'europe', short: 'Es', tint: '#ddefe3' },
   { id: 'med', name: 'Grèce & Méditerranée', continent: 'europe', short: 'Mé', tint: '#ddefe3' },
   { id: 'nord', name: "Europe du Nord & de l'Est", continent: 'europe', short: 'NE', tint: '#ddefe3' },
+  { id: 'be', name: 'Belgique', continent: 'europe', short: 'Be', tint: '#ddefe3' },
   { id: 'ao', name: "Afrique de l'Ouest", continent: 'afrique', short: 'AO', tint: '#fce3d3' },
   { id: 'ac', name: 'Afrique centrale', continent: 'afrique', short: 'AC', tint: '#fce3d3' },
   { id: 'ae', name: "Afrique de l'Est", continent: 'afrique', short: 'AE', tint: '#fce3d3' },
@@ -73,10 +74,12 @@ export const CUISINES: readonly Cuisine[] = [
   { id: 'kr', name: 'Corée', continent: 'asie', short: 'Co', tint: '#D7E4F7' },
   { id: 'se', name: 'Thaïlande & Vietnam', continent: 'asie', short: 'TV', tint: '#D7E4F7' },
   { id: 'in', name: 'Inde', continent: 'asie', short: 'In', tint: '#fce3d3' },
+  { id: 'ph', name: 'Philippines', continent: 'asie', short: 'Ph', tint: '#D7E4F7' },
   { id: 'mo', name: 'Liban & Moyen-Orient', continent: 'moyen-orient', short: 'MO', tint: '#E6DDF5' },
   { id: 'lat', name: 'Mexique & Amérique latine', continent: 'ameriques', short: 'AL', tint: '#FCE1CF' },
   { id: 'ant', name: 'Antilles & Réunion', continent: 'ameriques', short: 'An', tint: '#FCE1CF' },
   { id: 'us', name: 'Amérique du Nord', continent: 'ameriques', short: 'AN', tint: '#FCE1CF' },
+  { id: 'qc', name: 'Québec', continent: 'ameriques', short: 'Qc', tint: '#FCE1CF' },
 ];
 
 export const CUISINES_BY_ID = Object.fromEntries(CUISINES.map((c) => [c.id, c])) as Record<CuisineId, Cuisine>;
