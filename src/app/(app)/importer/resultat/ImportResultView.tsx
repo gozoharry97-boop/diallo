@@ -53,7 +53,8 @@ export function ImportResultView() {
 
   const add = (target: number | null) => {
     setSnapshot(state);
-    dispatch({ type: 'useImport', id: record.id, day: target });
+    // Les imports remplacent un dîner (repas primaire) ; le choix du moment viendra avec le marquage des recettes.
+    dispatch({ type: 'useImport', id: record.id, target: target === null ? null : { meal: 'diner', day: target } });
   };
 
   return (
