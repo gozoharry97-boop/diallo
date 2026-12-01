@@ -25,6 +25,16 @@ const PATHS = {
   person: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-4 4-6 7-6s6 2 7 6" /></>,
   level: <path d="M4 20h16M7 20V12M12 20V7M17 20v-5" />,
   link: <><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>,
+  // Équipements de « Votre cuisine »
+  stove: <><rect x="4" y="4" width="16" height="16" rx="2.5" /><circle cx="9" cy="9" r="2.4" /><circle cx="15" cy="9" r="2.4" /><circle cx="9" cy="15" r="2.4" /><circle cx="15" cy="15" r="2.4" /></>,
+  oven: <><rect x="4" y="3.5" width="16" height="17" rx="2.5" /><path d="M4 9h16" /><path d="M8 6.2h.01M11 6.2h.01" /><rect x="7.5" y="11.5" width="9" height="6.5" rx="1.5" /></>,
+  microwave: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><rect x="6" y="8" width="8.5" height="8" rx="1.5" /><path d="M17.5 9v.01M17.5 12v.01M17.5 15v.01" /></>,
+  blender: <><path d="M7 3h10l-1.3 9H8.3z" /><path d="M9 12v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4" /><path d="M9.5 21h5" /><path d="M8 7h8" /></>,
+  airfryer: <><path d="M6 3h12l-1 8.5a5 5 0 0 1-5 4.5 5 5 0 0 1-5-4.5z" /><rect x="8.5" y="18.5" width="7" height="2.5" rx="1" /><path d="M10 7.5h4" /></>,
+  // Repli pictogramme des emplacements photo, par moment de repas
+  cup: <><path d="M5 8h12v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" /><path d="M17 9h2.2a2.3 2.3 0 0 1 0 4.6H17" /><path d="M8 3.5c-.7 1 .7 1.6 0 2.6M12 3.5c-.7 1 .7 1.6 0 2.6" /></>,
+  bowl: <><path d="M3.5 11h17a8.5 8.5 0 0 1-8.5 7 8.5 8.5 0 0 1-8.5-7z" /><path d="M8.5 7.5c0-1.2 1-1.2 1-2.4M12 7.5c0-1.2 1-1.2 1-2.4" /></>,
+  plate: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /></>,
 } as const;
 
 export type IconName = keyof typeof PATHS | 'play';

@@ -9,8 +9,8 @@ Méthode : une première version de l'architecture (v1, reprise du prototype), c
 
 ```
 Accueil (page publique)
- └── Démarrer ─► Parcours d'accueil, 4 étapes
-                  1 Magasins ─► 2 Cuisines ─► 3 Alimentation ─► 4 Foyer et budget
+ └── Démarrer ─► Parcours d'accueil, 5 étapes (v3)
+                  1 Magasins ─► 2 Cuisines ─► 3 Alimentation ─► 4 Votre cuisine ─► 5 Foyer, repas et budget
                                                                   │
                                                                   ▼
 ┌──────────────────────── Application (navigation principale) ─────────────────────────┐
@@ -30,9 +30,11 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 **Vocabulaire contrôlé** (un mot par concept, partout)
 | Concept | Terme | À ne pas utiliser |
 |---|---|---|
-| Le plan de 3 à 7 dîners | la semaine | menu, planning |
+| Le plan de la semaine (3 à 7 jours, jusqu'à 3 repas/jour) | la semaine | menu, planning, Tes dîners |
 | Régénérer tout le plan | Recomposer la semaine | Nouveau menu, Régénérer |
-| Remplacer un plat | Changer ce dîner | Swap, Remplacer |
+| Remplacer un plat | Changer ce repas | Swap, Remplacer, Changer ce dîner |
+| Nombre de jours planifiés | Jours par semaine | Dîners par semaine |
+| Moments de repas planifiables | Petit-déjeuner / Déjeuner / Dîner | matin/midi/soir (hors repères visuels) |
 | Ce que l'utilisateur a déjà | le placard | stock, inventaire |
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |

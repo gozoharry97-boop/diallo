@@ -150,14 +150,17 @@ export interface SwapOption {
   blocked: 'flexitarien' | 'hors budget' | null;
 }
 
-/** Remplaçants possibles d'un dîner, triés du total de semaine le plus bas au plus haut. */
-export function swapOptions(week: Recipe[], day: number, profile: Profile, pantry: Pantry, prices: BestPrices, catalog: readonly Recipe[] = RECIPES): SwapOption[] {
-  const currentTotal = planCost(week, profile.people, pantry, prices).total;
+/**
+ * Remplaçants possibles d'un repas, triés du total de semaine le plus bas au plus haut.
+ * `others` : recettes des autres repas de la semaine (fixes), pour un total exact en multi-repas.
+ */
+export function swapOptions(week: Recipe[], day: number, profile: Profile, pantry: Pantry, prices: BestPrices, catalog: readonly Recipe[] = RECIPES, others: readonly Recipe[] = []): SwapOption[] {
+  const currentTotal = planCost([...others, ...week], profile.people, pantry, prices).total;
   return candidates(profile, catalog)
     .filter((recipe) => !week.some((r) => r.id === recipe.id))
     .map((recipe) => {
       const next = week.map((r, i) => (i === day ? recipe : r));
-      const total = planCost(next, profile.people, pantry, prices).total;
+      const total = planCost([...others, ...next], profile.people, pantry, prices).total;
       const blocked: SwapOption['blocked'] = !weekRespectsDiet(next, profile)
         ? 'flexitarien'
         : total > profile.budget && total > currentTotal

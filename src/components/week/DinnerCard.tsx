@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { CUISINES_BY_ID, DAYS } from '@/domain/data/catalog';
+import { CUISINES_BY_ID, DAYS, MEALS_BY_ID } from '@/domain/data/catalog';
 import { eur } from '@/domain/format';
-import type { Recipe } from '@/domain/types';
+import type { MealType, Recipe } from '@/domain/types';
 import { Icon } from '../ui/Icon';
-import { DishArt } from './DishArt';
+import { MealPhoto } from './MealPhoto';
 import styles from './week.module.css';
 
 export function CuisineBadge({ cuisine, size = 46 }: { cuisine: Recipe['cuisine']; size?: number }) {
@@ -17,27 +17,33 @@ export function CuisineBadge({ cuisine, size = 46 }: { cuisine: Recipe['cuisine'
 
 interface Props {
   recipe: Recipe;
+  meal: MealType;
   day: number;
   perPerson: number;
   cooked: boolean;
-  newStamp: boolean;
-  selected: boolean;
+  newStamp?: boolean;
+  /** Carte agrandie (hero du jour), photo 16/9. */
+  hero?: boolean;
   onToggleCooked: () => void;
   onSwap: () => void;
 }
 
-/** Carte d'un dîner : toute la carte ouvre la recette ; le rond coche « cuisiné » ; le jour choisi montre ses actions. */
-export function DinnerCard({ recipe, day, perPerson, cooked, newStamp, selected, onToggleCooked, onSwap }: Props) {
+/** Carte d'un repas : la carte ouvre la recette ; le rond coche « cuisiné » ; l'icône change le repas. */
+export function MealCard({ recipe, meal, day, perPerson, cooked, newStamp = false, hero = false, onToggleCooked, onSwap }: Props) {
   const cuisine = CUISINES_BY_ID[recipe.cuisine];
+  const mealLabel = MEALS_BY_ID[meal].name;
+  // Le dîner garde la navigation jour précédent/suivant ; les autres repas ouvrent la recette seule.
+  const href = meal === 'diner' ? `/recette?jour=${day}` : `/recette?id=${recipe.id}`;
+  const id = `repas-${meal}-${day}`;
   return (
     <li>
-      <article className={`${styles.dinner} ${selected ? styles.dinnerSelected : ''}`} aria-labelledby={`diner-${day}`}>
-        <div className={styles.dinnerTop}>
-          <DishArt recipe={recipe} />
+      <article className={`${styles.meal} ${hero ? styles.mealHero : ''} ${cooked ? styles.mealCooked : ''}`} aria-labelledby={id}>
+        <div className={styles.mealMain}>
+          <MealPhoto meal={meal} ratio={hero ? '16/9' : '4/3'} iconSize={hero ? 48 : 30} />
           <div className="grow">
-            <p className={styles.day}>{DAYS[day]} · {cuisine.name}</p>
-            <h3 id={`diner-${day}`} className={styles.dinnerName}>
-              <Link href={`/recette?jour=${day}`} className={styles.stretch}>{recipe.name}</Link>
+            <p className={styles.day}>{mealLabel} · {cuisine.name}</p>
+            <h3 id={id} className={styles.mealName}>
+              <Link href={href} className={styles.stretch}>{recipe.name}</Link>
             </h3>
             <p className={styles.meta}>
               <span className={styles.metaTime}><Icon name="clock" size={14} />{recipe.minutes} min</span>
@@ -47,26 +53,26 @@ export function DinnerCard({ recipe, day, perPerson, cooked, newStamp, selected,
               {newStamp && <span className={styles.stamp}>Nouveau tampon</span>}
             </p>
           </div>
-          <button
-            type="button"
-            className={`${styles.cookToggle} ${styles.lift}`}
-            aria-pressed={cooked}
-            aria-label={cooked ? `${recipe.name} : cuisiné` : `Je l’ai cuisiné : ${recipe.name}`}
-            onClick={onToggleCooked}
-          >
-            {cooked && <Icon name="check" size={20} strokeWidth={2.6} />}
-          </button>
-        </div>
-        {selected && (
-          <div className={`${styles.actions} ${styles.lift}`}>
-            <button type="button" className={styles.actionMain} aria-pressed={cooked} onClick={onToggleCooked}>
-              {cooked ? 'Cuisiné, bravo !' : 'Je l’ai cuisiné'}
+          <div className={`${styles.mealControls} ${styles.lift}`}>
+            <button
+              type="button"
+              className={styles.cookToggle}
+              aria-pressed={cooked}
+              aria-label={cooked ? `${recipe.name} : cuisiné` : `Je l’ai cuisiné : ${recipe.name}`}
+              onClick={onToggleCooked}
+            >
+              {cooked && <Icon name="check" size={20} strokeWidth={2.6} />}
             </button>
-            <button type="button" className={styles.actionIcon} aria-label={`Changer le dîner de ${DAYS[day].toLowerCase()}`} onClick={onSwap}>
+            <button
+              type="button"
+              className={styles.actionIcon}
+              aria-label={`Changer ce repas : ${mealLabel.toLowerCase()} de ${DAYS[day].toLowerCase()}`}
+              onClick={onSwap}
+            >
               <Icon name="swap" />
             </button>
           </div>
-        )}
+        </div>
       </article>
     </li>
   );
