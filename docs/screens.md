@@ -31,17 +31,16 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 | Concept | Terme | À ne pas utiliser |
 |---|---|---|
 | Le plan de la semaine (3 à 7 jours, jusqu'à 3 repas/jour) | la semaine | menu, planning, Tes dîners |
+| Titre de la liste des repas sur Ma semaine | La semaine | Tes dîners, Mes dîners |
 | Régénérer tout le plan | Recomposer la semaine | Nouveau menu, Régénérer |
-| Remplacer un plat | Changer ce repas | Swap, Remplacer, Changer ce dîner |
-| Nombre de jours planifiés | Jours par semaine | Dîners par semaine |
+| Remplacer un repas du plan | Changer ce repas | Changer ce dîner, Swap, Remplacer |
+| Nombre de jours planifiés dans la semaine | Jours par semaine | Dîners par semaine |
 | Moments de repas planifiables | Petit-déjeuner / Déjeuner / Dîner | matin/midi/soir (hors repères visuels) |
 | Ce que l'utilisateur a déjà | le placard | stock, inventaire |
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |
-| Nombre de repas planifiés par semaine (réglage) | Jours par semaine | Dîners par semaine |
-| Titre de la liste des jours sur Ma semaine | La semaine | Tes dîners |
 
-*Mise à jour v3 (01/12/2026, chantiers 1 et 3) : « Changer ce dîner » devient « Changer ce repas » et « Tes dîners » devient « La semaine » partout dans l'app. « Jours par semaine » est le terme retenu pour le réglage du nombre de repas planifiés (actuellement encore « Dîners par semaine » dans l'accueil et les Réglages, à aligner quand ces écrans passeront en v3).*
+> Mise à jour v3 (brief du 01/12/2026) : depuis que Diallo planifie plusieurs repas (petit-déjeuner, déjeuner, dîner) et non plus seulement le dîner, « dîner » devient « repas » dans le vocabulaire partagé — d'où « Changer ce repas », « Jours par semaine », et « La semaine » (titre de la liste, ex-« Tes dîners »). Les libellés sont désormais repris dans le code (Accueil 5 étapes, Ma semaine, Changer ce repas).
 
 ---
 

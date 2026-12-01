@@ -8,4 +8,3 @@
 .error { margin-top: var(--space-3); color: var(--color-danger); font-weight: 600; }
 .toggleRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); cursor: pointer; }
 .toggle { width: 22px; height: 22px; flex-shrink: 0; margin: 0; accent-color: var(--color-brand); }
-.account { display: flex; align-items: center; gap: var(--space-3); }

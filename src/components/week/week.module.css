@@ -581,62 +581,6 @@
   margin-top: var(--space-2);
 }
 
-/* Compte connecté (avatar + prénom) et bandeau d'invitation */
-.account {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 4px 12px 4px 4px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.accountName {
-  max-width: 7rem;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.accountBanner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
-  border: 1.5px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.accountBannerTitle {
-  font-weight: 600;
-}
-
-.accountBannerLink {
-  display: inline-block;
-  margin-top: 2px;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-brand-text);
-}
-
-.accountClose {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--target-min);
-  height: var(--target-min);
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-action-soft);
-  color: var(--color-ink);
-}
-
 /* Sous-totaux par repas, au-dessus de la barre de budget */
 .subtotals {
   display: flex;
@@ -851,40 +795,6 @@
 
 .photoCredit a {
   color: var(--color-ink-muted);
-}
-
-/* Bandeau « créer un compte », fermable, non bloquant (chantier 5, v3). */
-.accountBanner {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 var(--space-3);
-  padding: 2px 2px 2px var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.accountBannerLink {
-  flex: 1;
-  min-height: var(--target-min);
-  display: flex;
-  align-items: center;
-  font-size: var(--text-sm);
-  line-height: 1.3;
-  color: var(--color-ink);
-}
-
-.accountBannerClose {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--target-min);
-  height: var(--target-min);
-  border: 0;
-  background: transparent;
-  color: var(--color-ink-soft);
-  padding: 0;
 }
 
 /* Hero du jour (chantier 3, v3) */

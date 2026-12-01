@@ -6,13 +6,13 @@ import { CUISINES_BY_ID, DIETS, EQUIPMENT_BY_ID, MEALS_BY_ID, STORES_BY_ID, orde
 import { candidates } from '@/domain/planner';
 import type { Profile } from '@/domain/types';
 import { Page, PageHeader, Section, layout } from '@/components/layout/Page';
+import { AccountSettings } from '@/components/account/AccountSettings';
 import { CuisinesFields, DietFields, HouseholdBudgetFields, KitchenFields, MealsFields, StoresFields } from '@/components/ProfileForm';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { IconBadge } from '@/components/ui/IconBadge';
 import { useToast } from '@/components/ui/Toast';
 import { composeWeek, useWeek } from '@/state/useWeek';
-import { AccountBlock } from './AccountBlock';
 import page from './reglages.module.css';
 import ui from '@/components/ui/ui.module.css';
 
@@ -139,15 +139,13 @@ export default function SettingsPage() {
         </label>
       </Section>
 
-      <Section title="Compte" id="compte">
-        <AccountBlock />
-      </Section>
-
       <Section title="Mes progrès" id="progres">
         <ButtonLink href="/progres" variant="light" block className={layout.between}>
           <span className={layout.row}><IconBadge icon="passport" tone="passport" />Passeport, cagnotte et séries</span>
         </ButtonLink>
       </Section>
+
+      <AccountSettings />
 
       <Section title="Mes données" id="donnees">
         <p className={layout.muted}>Tes réglages, ton placard et tes progrès restent sur cet appareil.</p>

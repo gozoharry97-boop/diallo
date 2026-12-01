@@ -9,6 +9,7 @@ import { budgetStreak, passportStamps, piggyBank, type Mood } from '@/domain/gam
 import { swapOptions } from '@/domain/planner';
 import type { ContinentId, MealType } from '@/domain/types';
 import { Page, layout } from '@/components/layout/Page';
+import { AccountBar } from '@/components/account/AccountBar';
 import { Mascot } from '@/components/Mascot';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { RadioChips } from '@/components/ui/ChoiceGroup';
@@ -117,38 +118,20 @@ export default function WeekPage() {
 
   return (
     <Page>
+      <AccountBar />
       <header className={week.hello}>
         <Mascot mood={mood} size={56} />
         <div className={week.helloText}>
           <p className={week.eyebrow}>Semaine du {formatDayMonth(state.weekStart)}</p>
           <h1 className={week.headline}>{HEADLINES[mood]}</h1>
         </div>
-        {state.account ? (
-          <span className={week.account}>
-            <Mascot size={34} />
-            <span className={week.accountName}>{state.account.firstName}</span>
+        {streak > 0 && (
+          <span className={week.streak}>
+            <Icon name="flame" size={15} strokeWidth={2} />
+            Série {streak}
           </span>
-        ) : (
-          streak > 0 && (
-            <span className={week.streak}>
-              <Icon name="flame" size={15} strokeWidth={2} />
-              Série {streak}
-            </span>
-          )
         )}
       </header>
-
-      {!state.account && !state.accountBannerDismissed && (
-        <section className={week.accountBanner} aria-label="Créer un compte">
-          <div className="grow">
-            <p className={week.accountBannerTitle}>Garde ta semaine sur tous tes appareils</p>
-            <Link href="/reglages#compte" className={week.accountBannerLink}>Créer un compte en 10 s</Link>
-          </div>
-          <button type="button" className={week.accountClose} aria-label="Fermer" onClick={() => dispatch({ type: 'dismissAccountBanner' })}>
-            <Icon name="close" size={18} strokeWidth={2.2} />
-          </button>
-        </section>
-      )}
 
       {bubble && (
         <section className={week.bubble} aria-label="Message de Diallo" aria-live="polite">

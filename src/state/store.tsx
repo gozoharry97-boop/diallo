@@ -18,12 +18,6 @@ export interface ImportRecord {
 /** Plan de la semaine : pour chaque repas planifié, les identifiants du lundi au dernier jour. */
 export type Plans = Record<MealType, string[]>;
 
-/** Compte utilisateur. En P1 il reste local à l'appareil (connexion par lien e-mail en P2). */
-export interface Account {
-  firstName: string;
-  email?: string;
-}
-
 export interface AppState {
   version: 2;
   profile: Profile | null;
@@ -42,10 +36,6 @@ export interface AppState {
   cooked: Record<string, boolean>;
   history: WeekRecord[];
   imports: ImportRecord[];
-  /** Compte local, ou null si l'utilisateur n'en a pas encore créé. */
-  account: Account | null;
-  /** L'invitation à créer un compte (bandeau Ma semaine) a été fermée. */
-  accountBannerDismissed: boolean;
 }
 
 const STORAGE_KEY = 'diallo:v1';
@@ -76,8 +66,6 @@ export const initialState = (weekStart = weekStartOf()): AppState => ({
   cooked: {},
   history: [],
   imports: [],
-  account: null,
-  accountBannerDismissed: false,
 });
 
 export type Action =
@@ -94,8 +82,6 @@ export type Action =
   | { type: 'finishWeek'; record: WeekRecord; pantry: Pantry; profile: Profile; plans: Plans }
   | { type: 'saveImport'; record: ImportRecord }
   | { type: 'useImport'; id: string; target: { meal: MealType; day: number } | null }
-  | { type: 'setAccount'; account: Account | null }
-  | { type: 'dismissAccountBanner' }
   | { type: 'reset' };
 
 /** Nouvelle semaine : coches, repas cuisinés et imports « liste seule » remis à zéro. */
@@ -167,10 +153,6 @@ export function reducer(state: AppState, action: Action): AppState {
       const plans = replaceInPlan(state.plans, meal, day, action.id);
       return { ...state, imports, plans, cooked: { ...state.cooked, [cookedKey(meal, day)]: false } };
     }
-    case 'setAccount':
-      return { ...state, account: action.account };
-    case 'dismissAccountBanner':
-      return { ...state, accountBannerDismissed: true };
     case 'reset':
       return initialState();
   }
