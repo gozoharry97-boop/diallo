@@ -40,7 +40,7 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |
 
-> Mise à jour v3 (brief du 01/12/2026) : depuis que Diallo planifie plusieurs repas (petit-déjeuner, déjeuner, dîner) et non plus seulement le dîner, « dîner » devient « repas » dans le vocabulaire partagé — d'où « Changer ce repas », « Jours par semaine », et « La semaine » (titre de la liste, ex-« Tes dîners »). Les libellés sont désormais repris dans le code (Accueil 5 étapes, Ma semaine, Changer ce repas).
+> Mise à jour v3 (brief du 01/12/2026) : depuis que Diallo planifie plusieurs repas (petit-déjeuner, déjeuner, dîner) et non plus seulement le dîner, « dîner » devient « repas » dans le vocabulaire partagé — d'où « Changer ce repas », « Jours par semaine », et « La semaine » (titre de la liste, ex-« Tes dîners »). Les libellés sont désormais repris dans le code (Accueil 5 étapes, Ma semaine, Changer ce repas) ainsi que dans le back-office.
 
 ---
 
