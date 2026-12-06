@@ -1,10 +1,11 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CONTINENTS, CUISINES, DIETS, EXCLUSIONS, MAX_MINUTES_OPTIONS, SPECIALTY_STORES, SUPERMARKETS } from '@/domain/data/catalog';
+import { CONTINENTS, CUISINES, DIETS, EQUIPMENT, EXCLUSIONS, MAX_MINUTES_OPTIONS, MEALS, SPECIALTY_STORES, SUPERMARKETS, orderMeals } from '@/domain/data/catalog';
 import { candidates, cheapestWeekTotal } from '@/domain/planner';
-import type { CuisineId, Profile } from '@/domain/types';
+import type { CuisineId, EquipmentId, MealType, Profile } from '@/domain/types';
 import { usePrices } from '@/state/usePrices';
+import { eur } from '@/domain/format';
 import { Button } from './ui/Button';
 import { CheckChips, RadioChips } from './ui/ChoiceGroup';
 import { Icon } from './ui/Icon';
@@ -126,23 +127,77 @@ export function DietFields({ profile, onChange }: { profile: Profile; onChange: 
   );
 }
 
-export function HouseholdBudgetFields({ profile, onChange }: { profile: Profile; onChange: Setter }) {
+/** Étape 4 « Votre cuisine » : 6 équipements en pictogrammes, aucun obligatoire. */
+export function KitchenFields({ profile, onChange }: { profile: Profile; onChange: Setter }) {
+  const nothingSpecial = profile.equipment.length === 1 && profile.equipment[0] === 'plaque';
+  const toggleEquip = (id: EquipmentId) => onChange({ ...profile, equipment: toggle(profile.equipment, id) });
+  return (
+    <div className={styles.fields}>
+      <fieldset className={styles.group}>
+        <legend className="visually-hidden">Équipements de ta cuisine</legend>
+        <div className={styles.kitchenGrid}>
+          {EQUIPMENT.map((e) => (
+            <label key={e.id} className={styles.kitchenTile}>
+              <input type="checkbox" checked={profile.equipment.includes(e.id)} onChange={() => toggleEquip(e.id)} />
+              <Icon name={e.icon} size={30} />
+              <span>{e.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div>
+        <Button variant="light" block className={styles.kitchenNothing} aria-pressed={nothingSpecial} onClick={() => onChange({ ...profile, equipment: ['plaque'] })}>
+          Je n’ai rien de spécial
+        </Button>
+        <p className={styles.hint}>Tu pourras modifier plus tard dans les Réglages.</p>
+      </div>
+    </div>
+  );
+}
+
+/** Sélecteur de repas à planifier (au moins un reste coché). */
+export function MealsFields({ profile, onChange }: { profile: Profile; onChange: Setter }) {
+  const toggleMeal = (id: MealType) => {
+    const next = orderMeals(toggle(profile.meals, id));
+    if (next.length) onChange({ ...profile, meals: next });
+  };
+  return (
+    <div className={styles.fields}>
+      <CheckChips<MealType>
+        legend="Quels repas veux-tu planifier ?"
+        hint="Par défaut, seul le dîner. Tu peux ajouter le petit-déjeuner et le déjeuner."
+        layout="cards"
+        options={MEALS.map((m) => ({ value: m.id, label: m.name }))}
+        values={profile.meals}
+        onToggle={toggleMeal}
+      />
+    </div>
+  );
+}
+
+export function HouseholdBudgetFields({ profile, onChange, withMeals = true }: { profile: Profile; onChange: Setter; withMeals?: boolean }) {
   const { prices } = usePrices(profile);
-  const minimum = useMemo(
+  const meals = orderMeals(profile.meals);
+  const perMeal = useMemo(
     () => cheapestWeekTotal(profile, prices),
-    // Le minimum ne dépend pas du budget lui-même.
+    // Le minimum par repas ne dépend ni du budget ni de la liste de repas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [prices, profile.people, profile.dinners, profile.diet, profile.exclusions, profile.cuisines, profile.maxMinutes],
   );
+  const minimum = Number.isFinite(perMeal) ? perMeal * Math.max(1, meals.length) : NaN;
   const rounded = Number.isFinite(minimum) ? Math.ceil(minimum) : null;
+
   return (
     <div className={styles.fields}>
+      {withMeals && <MealsFields profile={profile} onChange={onChange} />}
       <div className={layout.stack}>
         <Stepper label="Personnes à table" value={profile.people} min={1} max={8} unitLabel={['Une personne', '']} onChange={(people) => onChange({ ...profile, people })} />
-        <Stepper label="Dîners par semaine" value={profile.dinners} min={3} max={7} unitLabel={['Un dîner', '']} onChange={(dinners) => onChange({ ...profile, dinners })} />
+        <Stepper label="Jours par semaine" value={profile.dinners} min={3} max={7} unitLabel={['Un jour', '']} onChange={(dinners) => onChange({ ...profile, dinners })} />
       </div>
       <div className={layout.card}>
-        <label htmlFor="budget" className={styles.subhead}>Budget de la semaine pour les dîners</label>
+        <label htmlFor="budget" className={styles.subhead}>
+          Budget de la semaine{meals.length > 1 ? '' : ' pour les dîners'}
+        </label>
         <p className={styles.budget} aria-hidden="true">{profile.budget} €</p>
         <input
           id="budget"
@@ -155,7 +210,11 @@ export function HouseholdBudgetFields({ profile, onChange }: { profile: Profile;
           onChange={(e) => onChange({ ...profile, budget: Number(e.target.value) })}
           className={styles.range}
         />
-        {rounded !== null && <p className={`${layout.muted} ${layout.small}`}>Minimum réaliste avec tes magasins : environ {rounded} €</p>}
+        {rounded !== null && (
+          <p className={`${layout.muted} ${layout.small}`}>
+            Minimum réaliste avec tes magasins{meals.length > 1 ? ` pour ${meals.length} repas` : ''} : environ {eur(rounded)}
+          </p>
+        )}
         {rounded !== null && profile.budget < rounded && (
           <p className={`${layout.note} mt-3`}>
             C’est sous le minimum : je te proposerai la semaine la moins chère possible et je t’indiquerai l’écart.

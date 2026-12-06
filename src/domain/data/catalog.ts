@@ -1,4 +1,5 @@
-import type { Aisle, ContinentId, CuisineId, DietId, ExclusionId, Store } from '../types';
+import type { Aisle, ContinentId, CuisineId, DietId, EquipmentId, ExclusionId, MealType, Store } from '../types';
+import type { IconName } from '@/components/ui/Icon';
 
 const SUPERMARKET_FACTOR = { asia: 1.3, afro: 1.4, orient: 1.15, latino: 1.15 };
 const DISCOUNT_FACTOR = { asia: 1.35, afro: 1.5, orient: 1.2, latino: 1.2 };
@@ -64,6 +65,7 @@ export const CUISINES: readonly Cuisine[] = [
   { id: 'es', name: 'Espagne & Portugal', continent: 'europe', short: 'Es', tint: '#ddefe3' },
   { id: 'med', name: 'Grèce & Méditerranée', continent: 'europe', short: 'Mé', tint: '#ddefe3' },
   { id: 'nord', name: "Europe du Nord & de l'Est", continent: 'europe', short: 'NE', tint: '#ddefe3' },
+  { id: 'be', name: 'Belgique', continent: 'europe', short: 'Be', tint: '#ddefe3' },
   { id: 'ao', name: "Afrique de l'Ouest", continent: 'afrique', short: 'AO', tint: '#fce3d3' },
   { id: 'ac', name: 'Afrique centrale', continent: 'afrique', short: 'AC', tint: '#fce3d3' },
   { id: 'ae', name: "Afrique de l'Est", continent: 'afrique', short: 'AE', tint: '#fce3d3' },
@@ -73,10 +75,12 @@ export const CUISINES: readonly Cuisine[] = [
   { id: 'kr', name: 'Corée', continent: 'asie', short: 'Co', tint: '#D7E4F7' },
   { id: 'se', name: 'Thaïlande & Vietnam', continent: 'asie', short: 'TV', tint: '#D7E4F7' },
   { id: 'in', name: 'Inde', continent: 'asie', short: 'In', tint: '#fce3d3' },
+  { id: 'ph', name: 'Philippines', continent: 'asie', short: 'Ph', tint: '#D7E4F7' },
   { id: 'mo', name: 'Liban & Moyen-Orient', continent: 'moyen-orient', short: 'MO', tint: '#E6DDF5' },
   { id: 'lat', name: 'Mexique & Amérique latine', continent: 'ameriques', short: 'AL', tint: '#FCE1CF' },
   { id: 'ant', name: 'Antilles & Réunion', continent: 'ameriques', short: 'An', tint: '#FCE1CF' },
   { id: 'us', name: 'Amérique du Nord', continent: 'ameriques', short: 'AN', tint: '#FCE1CF' },
+  { id: 'qc', name: 'Québec', continent: 'ameriques', short: 'Qc', tint: '#FCE1CF' },
 ];
 
 export const CUISINES_BY_ID = Object.fromEntries(CUISINES.map((c) => [c.id, c])) as Record<CuisineId, Cuisine>;
@@ -113,3 +117,50 @@ export const MAX_MINUTES_OPTIONS: readonly { value: number; label: string }[] = 
 ];
 
 export const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'] as const;
+
+export interface Meal {
+  id: MealType;
+  /** Nom complet (« Petit-déjeuner »). */
+  name: string;
+  /** Repère court pour les sous-totaux et la bande des jours (« Matin »). */
+  short: string;
+  /** Titre du hero quand ce repas est à l'honneur (« Ce matin »). */
+  hero: string;
+  /** Teinte de l'emplacement photo et du repli pictogramme. */
+  tint: string;
+  /** Pictogramme vectoriel de repli (tasse, bol, assiette). */
+  icon: IconName;
+}
+
+/** Repas planifiables, dans l'ordre canonique matin → midi → soir. */
+export const MEALS: readonly Meal[] = [
+  { id: 'petitdej', name: 'Petit-déjeuner', short: 'Matin', hero: 'Ce matin', tint: '#fff1cf', icon: 'cup' },
+  { id: 'dejeuner', name: 'Déjeuner', short: 'Midi', hero: 'Ce midi', tint: '#d7e4f7', icon: 'bowl' },
+  { id: 'diner', name: 'Dîner', short: 'Soir', hero: 'Ce soir', tint: '#ddefe3', icon: 'plate' },
+];
+
+export const MEALS_BY_ID = Object.fromEntries(MEALS.map((m) => [m.id, m])) as Record<MealType, Meal>;
+export const MEAL_TYPES = MEALS.map((m) => m.id);
+
+/** Remet une liste de repas dans l'ordre canonique. */
+export function orderMeals(meals: readonly MealType[]): MealType[] {
+  return MEAL_TYPES.filter((id) => meals.includes(id));
+}
+
+export interface Equipment {
+  id: EquipmentId;
+  name: string;
+  icon: IconName;
+}
+
+/** Les 6 équipements de « Votre cuisine », affichés en grille 3 × 2. */
+export const EQUIPMENT: readonly Equipment[] = [
+  { id: 'plaque', name: 'Plaque', icon: 'stove' },
+  { id: 'four', name: 'Four', icon: 'oven' },
+  { id: 'microondes', name: 'Micro-ondes', icon: 'microwave' },
+  { id: 'cocotte', name: 'Cocotte-minute', icon: 'cooker' },
+  { id: 'blender', name: 'Blender', icon: 'blender' },
+  { id: 'airfryer', name: 'Air fryer', icon: 'airfryer' },
+];
+
+export const EQUIPMENT_BY_ID = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e])) as Record<EquipmentId, Equipment>;

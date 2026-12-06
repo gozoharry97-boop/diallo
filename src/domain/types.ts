@@ -32,14 +32,20 @@ export interface Ingredient {
 }
 
 export type CuisineId =
-  | 'fr' | 'it' | 'es' | 'med' | 'nord'
+  | 'fr' | 'it' | 'es' | 'med' | 'nord' | 'be'
   | 'ao' | 'ac' | 'ae' | 'ma'
-  | 'cn' | 'jp' | 'kr' | 'se' | 'in'
-  | 'mo' | 'lat' | 'ant' | 'us';
+  | 'cn' | 'jp' | 'kr' | 'se' | 'in' | 'ph'
+  | 'mo' | 'lat' | 'ant' | 'us' | 'qc';
 export type ContinentId = 'europe' | 'afrique' | 'asie' | 'moyen-orient' | 'ameriques';
 export type DietId = 'omni' | 'flexi' | 'pesco' | 'vege' | 'vegan' | 'keto' | 'carni';
 export type ExclusionId = Allergen | 'porc' | 'epice';
 export type Platform = 'youtube' | 'tiktok' | 'instagram';
+
+/** Moments de repas planifiables. L'ordre canonique est matin → midi → soir. */
+export type MealType = 'petitdej' | 'dejeuner' | 'diner';
+
+/** Équipements de cuisine déclarés par l'utilisateur (« Votre cuisine »). */
+export type EquipmentId = 'plaque' | 'four' | 'microondes' | 'cocotte' | 'blender' | 'airfryer';
 
 /** Ingrédient d'une recette importée qui n'existe pas dans le catalogue (non chiffré). */
 export interface ExtraItem {
@@ -70,6 +76,10 @@ export interface Recipe {
   source?: RecipeSource;
   extras?: ExtraItem[];
   uncertainties?: string[];
+  /** Équipement nécessaire au-delà de la plaque (v3). Non renseigné = pas de garde-fou affiché. */
+  equipment?: EquipmentId[];
+  /** Crédit de la photo réelle, quand il y en a une (v3). Absent = état sans photo. */
+  photoCredit?: { author: string; source: string; url?: string };
 }
 
 export interface Store {
@@ -94,6 +104,7 @@ export interface Profile {
   store: string;
   extras: string[];
   people: number;
+  /** Nombre de jours planifiés par semaine (3 à 7). Libellé UI : « Jours par semaine ». */
   dinners: number;
   budget: number;
   diet: DietId;
@@ -101,6 +112,12 @@ export interface Profile {
   /** Vide = ouvert à toutes les cuisines. */
   cuisines: CuisineId[];
   maxMinutes: number;
+  /** Repas planifiés. Au moins un ; par défaut « Dîner » seul (comportement historique). */
+  meals: MealType[];
+  /** Équipements de cuisine disponibles. Contient toujours au moins « plaque ». */
+  equipment: EquipmentId[];
+  /** Afficher les apports nutritionnels (opt-in strict, décoché par défaut). */
+  showNutrition: boolean;
 }
 
 /** Quantité restante (unité de l'ingrédient) ou `true` = « j'en ai assez ». */

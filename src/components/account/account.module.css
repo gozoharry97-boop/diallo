@@ -1,0 +1,168 @@
+/* Compte : bandeau discret, pastille « connecté », et l'écran de connexion par e-mail. */
+
+/* Barre en tête de Ma semaine : pastille à droite si connecté, bandeau si non connecté. */
+.bar {
+  margin-top: var(--space-2);
+}
+
+.barEnd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Bandeau « crée un compte » : discret, fermable. */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.bannerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.bannerTitle {
+  font-weight: 600;
+}
+
+.bannerSub {
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.bannerClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-soft);
+}
+
+.bannerClose:hover {
+  background: var(--color-action-soft);
+  color: var(--color-ink);
+}
+
+/* Pastille « connecté » : avatar Diallo + prénom, cliquable vers l'écran Compte. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-action-soft);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chip:hover {
+  color: var(--color-ink);
+  background: var(--color-line);
+}
+
+.chipAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+/* Illustration : Diallo avec une enveloppe. Décorative (le texte autour porte le sens). */
+.mailScene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.envelope {
+  position: absolute;
+  right: calc(50% - 86px);
+  top: 6px;
+  filter: drop-shadow(0 6px 12px rgba(31, 26, 23, 0.12));
+}
+
+/* Écran Compte. */
+.form {
+  margin-top: var(--space-5);
+}
+
+.field {
+  display: block;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.input::placeholder {
+  color: var(--color-ink-soft);
+}
+
+.error {
+  margin-top: var(--space-3);
+  color: var(--color-danger-ink);
+  font-size: var(--text-sm);
+}
+
+/* État « lien envoyé ». */
+.sent {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.sentEmail {
+  font-weight: 600;
+}
+
+/* État connecté. */
+.connected {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.connectedEmail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-weight: 600;
+}
+
+.reglagesAccount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

@@ -100,6 +100,18 @@ const CATALOG = {
   herbes: { name: "Herbes fraîches", pack: 1, unit: "pc", price: 0.99, aisle: "legumes", category: "base", packLabel: "1 botte" },
   epinards: { name: "Épinards hachés", pack: 600, unit: "g", price: 1.85, aisle: "surgeles", category: "base", keeps: true },
   petitspois: { name: "Petits pois", pack: 1000, unit: "g", price: 2.25, aisle: "surgeles", category: "base", starchy: true, keeps: true },
+  echineporc: { name: "Échine de porc", pack: 1000, unit: "g", price: 7.5, aisle: "boucherie", category: "base", animal: "viande", pork: true },
+  jarretboeuf: { name: "Jarret de bœuf avec os", pack: 1000, unit: "g", price: 9.9, aisle: "boucherie", category: "base", animal: "viande" },
+  mortadelle: { name: "Mortadelle", pack: 150, unit: "g", price: 2.6, aisle: "boucherie", category: "base", animal: "viande", pork: true },
+  poissonentier: { name: "Poisson entier (vivaneau, tilapia…)", pack: 1000, unit: "g", price: 8.9, aisle: "surgeles", category: "afro", allergens: ["poisson"], animal: "poisson", keeps: true },
+  manioc: { name: "Manioc surgelé", pack: 1000, unit: "g", price: 4.2, aisle: "surgeles", category: "afro", starchy: true, keeps: true },
+  macedoine: { name: "Macédoine de légumes surgelée", pack: 1000, unit: "g", price: 2.1, aisle: "surgeles", category: "base", keeps: true },
+  choucroute: { name: "Choucroute crue", pack: 1000, unit: "g", price: 2.5, aisle: "cremerie", category: "base", keeps: true },
+  chiliseco: { name: "Piments séchés mexicains (guajillo, pasilla…)", pack: 50, unit: "g", price: 3.5, aisle: "epicerie", category: "latino", keeps: true, packLabel: "sachet" },
+  salsaverde: { name: "Sauce verte mexicaine (salsa verde)", pack: 250, unit: "ml", price: 2.9, aisle: "epicerie", category: "latino", keeps: true },
+  ananas: { name: "Ananas", pack: 1, unit: "pc", price: 2.5, aisle: "legumes", category: "base", packLabel: "1 ananas" },
+  navet: { name: "Navets", pack: 1000, unit: "g", price: 1.9, aisle: "legumes", category: "base" },
+  celeribranche: { name: "Céleri branche", pack: 500, unit: "g", price: 1.9, aisle: "legumes", category: "base" },
 } satisfies Record<string, Ingredient>;
 
 export type IngredientKey = keyof typeof CATALOG;
