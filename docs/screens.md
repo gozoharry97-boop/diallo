@@ -30,12 +30,15 @@ P2 : Compte (connexion par lien e-mail) · Abonnement · Mes économies · Corri
 **Vocabulaire contrôlé** (un mot par concept, partout)
 | Concept | Terme | À ne pas utiliser |
 |---|---|---|
-| Le plan de 3 à 7 dîners | la semaine | menu, planning |
+| Le plan de la semaine (3 à 7 jours, 1 à 3 repas) | la semaine (titre d'écran : « La semaine ») | menu, planning, Tes dîners |
+| Nombre de jours planifiés | Jours par semaine | Dîners par semaine |
 | Régénérer tout le plan | Recomposer la semaine | Nouveau menu, Régénérer |
-| Remplacer un plat | Changer ce dîner | Swap, Remplacer |
+| Remplacer un plat | Changer ce repas | Swap, Remplacer, Changer ce dîner |
 | Ce que l'utilisateur a déjà | le placard | stock, inventaire |
 | Retirer un produit de la liste | Je l'ai déjà | — |
 | Fin de semaine | Terminer la semaine | Semaine suivante, Clôturer |
+
+> Mise à jour v3 (01/12/2026) : les repas sont paramétrables (petit-déjeuner, déjeuner, dîner), d'où « repas » plutôt que « dîner », « La semaine » comme titre d'écran et « Jours par semaine ».
 
 ---
 
